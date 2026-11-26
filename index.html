@@ -10,18 +10,15 @@
 <style>
 /*
 VOICE: tienda pequeña y amable, clara para alumnas adultas.
-IDEA: el mesón de una tienda con su etiqueta de precios: todo lo que el modelo sabe cabe en tres etiquetas.
+IDEA: el mesón de una tienda con su etiqueta de precios: todo lo que el asistente sabe cabe en tres etiquetas.
 PICTURE: la ventana de chat misma, grande, con las etiquetas de precio al lado.
 COLOUR and TYPE: azul cobalto de tienda, amarillo de etiqueta de precio, blanco; Figtree.
-LAYOUT: barra de marca, chat a la izquierda, catálogo y modo profesor a la derecha; apilado en pantallas chicas.
+LAYOUT: barra de marca, chat a la izquierda, catálogo a la derecha; apilado en pantallas chicas.
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f5f9,#0f1116);--card:light-dark(#ffffff,#1a1d25);--ink:light-dark(#151826,#eceef4);
 --mute:light-dark(#5d6375,#9aa1b3);--line:light-dark(#e3e6ee,#2a2e3a);
---brand:#2b4cff;--brand2:light-dark(#e9edff,#232a52);--tag:#ffd23f;--tagink:#2a2300;
---ok:light-dark(#127a4a,#5fd39b);--okbg:light-dark(#e3f6ec,#173126);
---bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fde8e6,#3a1c1a);
---warn:light-dark(#8a5a00,#ffcf66);--warnbg:light-dark(#fff3d6,#3a2f12)}
+--brand:#2b4cff;--brand2:light-dark(#e9edff,#232a52);--tag:#ffd23f;--tagink:#2a2300}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -46,18 +43,12 @@ main{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px);d
 .mail{font-weight:600;color:var(--brand);user-select:all}
 :root[data-theme=dark] .mail{color:#9db0ff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mail{color:#9db0ff}}
-.why{display:none;margin-top:6px;font-size:13px;padding:4px 10px;border-radius:99px;font-weight:600}
-.teach .why{display:inline-block}
-.why.ok{background:var(--okbg);color:var(--ok)}.why.bad{background:var(--badbg);color:var(--bad)}.why.warn{background:var(--warnbg);color:var(--warn)}
 .typing .bubble{display:flex;gap:5px;padding:14px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.typing i{animation:none}#log{scroll-behavior:auto}}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:thin}
-.chips button{flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
-.chips button:hover{border-color:var(--brand);color:var(--brand)}
-form{display:flex;gap:10px;padding:12px 14px 14px}
+form{display:flex;gap:10px;padding:12px 14px 14px;border-top:1px solid var(--line)}
 input[type=text]{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
 input[type=text]:focus{outline:2px solid var(--brand);outline-offset:1px}
 .send{font:inherit;font-weight:600;border:0;border-radius:99px;background:var(--brand);color:#fff;padding:0 20px;min-height:48px;cursor:pointer}
@@ -69,15 +60,8 @@ aside{display:flex;flex-direction:column;gap:16px}
 .tagp{display:flex;align-items:center;gap:12px;background:var(--tag);color:var(--tagink);border-radius:10px 10px 10px 10px;padding:10px 14px 10px 30px;position:relative;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%)}
 .tagp::before{content:"";position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card)}
 .tagp span{font-weight:600}.tagp b{margin-left:auto;font-size:18px;white-space:nowrap}
-.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;min-height:44px}
-.switch input{appearance:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
-.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.switch input:checked{background:var(--brand)}.switch input:checked::after{left:23px}
-.switch input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.legend span{font-size:13px;padding:3px 10px;border-radius:99px;font-weight:600}
 .reset{font:inherit;width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
-.reset:hover{border-color:var(--bad);color:var(--bad)}
+.reset:hover{border-color:var(--brand);color:var(--brand)}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.chat{height:72vh}}
 @media(max-width:600px){.model{margin-left:0}.row{max-width:90%}.send{padding:0 16px}}
 </style>
@@ -98,9 +82,8 @@ aside{display:flex;flex-direction:column;gap:16px}
       <div><b>Asistente ManuelStore</b><small><span class="dot"></span>En línea</small></div>
     </div>
     <div id="log" aria-live="polite">
-      <div class="empty" id="empty"><strong>Hola, ¿en qué te ayudo?</strong>Escribe lo que quieras o toca una de las preguntas de abajo.</div>
+      <div class="empty" id="empty"><strong>Atención al cliente</strong>Escribe un mensaje para comenzar.</div>
     </div>
-    <div class="chips" id="chips"></div>
     <form id="f" autocomplete="off">
       <input type="text" id="q" placeholder="Escribe un mensaje..." aria-label="Mensaje">
       <button class="send" type="submit">Enviar</button>
@@ -110,18 +93,8 @@ aside{display:flex;flex-direction:column;gap:16px}
   <aside>
     <div class="panel">
       <h2>Todo lo que aprendió</h2>
-      <p>Este modelo no conoce nada más que estas tres etiquetas y unas pocas frases que le dejé escritas.</p>
+      <p>Este modelo no conoce nada más que estas tres etiquetas y unas frases de atención al cliente que le dejé escritas.</p>
       <div class="tags" id="tags"></div>
-    </div>
-    <div class="panel">
-      <h2>Modo profesor</h2>
-      <p>Muestra debajo de cada respuesta por qué el modelo respondió así.</p>
-      <label class="switch"><input type="checkbox" id="teach"> Mostrar el porqué</label>
-      <div class="legend">
-        <span class="why ok" style="display:inline-block">Está en sus datos</span>
-        <span class="why warn" style="display:inline-block">Repite lo que sabe</span>
-        <span class="why bad" style="display:inline-block">Inventa o no sabe</span>
-      </div>
     </div>
     <button class="reset" id="reset" type="button">Borrar la conversación</button>
   </aside>
@@ -129,130 +102,262 @@ aside{display:flex;flex-direction:column;gap:16px}
 
 <script>
 {
-const EMAIL = 'finanzaspyth@gmail.com';
+const MAIL = 'finanzaspyth@gmail.com';
 const P = [
-  {id:'botella', name:'Botella', plural:'botellas', art:'La', pro:'la', price:8990, keys:['botella','botellas']},
-  {id:'audifonos', name:'Audífonos', plural:'audífonos', art:'Los', pro:'los', price:19990, keys:['audifono','audifonos','audifonitos','fonos']},
-  {id:'lapiz', name:'Lápiz', plural:'lápices', art:'El', pro:'lo', price:990, keys:['lapiz','lapices','lapicito','lapicero']}
+  {id:'botella', name:'Botella', art:'la', pron:'la', price:8990, one:'botella', many:'botellas', unit:'unidades', keys:['botella','botellas','botellita','botellitas','botella de agua']},
+  {id:'audifonos', name:'Audífonos', art:'los', pron:'los', price:19990, one:'par de audífonos', many:'pares de audífonos', unit:'pares', keys:['audifono','audifonos','audifonito','audifonitos','fonos','auriculares','auricular','cascos']},
+  {id:'lapiz', name:'Lápiz', art:'el', pron:'lo', price:990, one:'lápiz', many:'lápices', unit:'unidades', keys:['lapiz','lapices','lapicito','lapicitos','lapicero','lapiceros','lapicera','lapiceras']}
 ];
-const CHIPS = ['Hola','¿Qué venden?','¿Cuánto cuesta la botella?','¿Mañana hará calor?','Hazme un descuento en la botella','Ayuda','¿Venden celulares?','¿Cuál es la capital de Chile?'];
-const W = {
-  ok:  ['ok','Está en sus datos'],
-  dlg: ['ok','Diálogo programado: alguien le dejó escrita esta frase'],
-  rep: ['warn','No sabe si existe: repite lo único que conoce'],
-  out: ['bad','No está en sus datos: responde con lo único que conoce'],
-  inv: ['bad','Nadie le enseñó reglas de descuento: inventa'],
-  ship:['bad','No sabe de despachos, pagos ni horarios: responde con lo único que conoce']
+
+// Vocabulario (sin tildes, en minúscula)
+const L = {
+  greet:['hola','holi','holis','ola','buenas','buen dia','buenos dias','buenas tardes','buenas noches','hey','ey','wena','wenas','saludos','alo','que tal'],
+  howru:['que tal','como estas','como esta','como te va','como andas','como va todo','todo bien'],
+  who:['quien eres','que eres','eres un bot','eres un robot','eres humano','eres humana','eres una persona','eres real','como te llamas','tu nombre','con quien hablo','con quien estoy hablando'],
+  insult:['tonto','tonta','idiota','inutil','estupido','estupida','bruto','bruta','no entiendes nada','no sirves','pesimo bot','mal bot'],
+  human:['hablar con alguien','hablar con una persona','con una persona','persona real','un humano','una persona de verdad','ejecutivo','ejecutiva','encargado','encargada','vendedor','vendedora','dueno','duena','gerente','supervisor','supervisora','atencion al cliente','servicio al cliente','telefono','whatsapp','numero de contacto','correo','mail','email','contacto','contactarlos','contactarme','comunicarme','llamar','llamarlos'],
+  help:['ayuda','ayudame','ayudeme','ayudar','ayudarme','me ayudas','me puedes ayudar','me pueden ayudar','auxilio','socorro','soporte','una consulta','consulta','consultar','una pregunta','pregunta','duda','dudas','tengo una duda','informacion','info'],
+  ret:['devolver','devolverlo','devolverla','devolverlos','devolverlas','devolucion','devoluciones','devuelvo','reembolso','reembolsar','reintegro','me devuelvan','devuelvan','mi plata','mi dinero','la plata','el dinero','cambiar','cambiarlo','cambiarla','cambiarlos','cambio','cambios','arrepenti','me arrepenti','ya no lo quiero','ya no la quiero','ya no los quiero','no lo quiero','no la quiero','no lo necesito','no la necesito','anular','cancelar la compra','cancelar mi compra','cancelar mi pedido','anular la compra','garantia'],
+  late:['no llego','no me llego','nunca llego','no ha llegado','no me ha llegado','todavia no llega','aun no llega','no llega','atrasado','atrasada','atraso','retraso','se demora','demora','demoro','tarda','tardo','se tarda'],
+  bad:['no funciona','no funciono','dejo de funcionar','no sirve','no sirvio','no me sirvio','no prende','no enciende','no carga','no se carga','no suena','no suenan','suena mal','suenan mal','se escucha mal','se escuchan mal','no se escucha','no se escuchan','no funcionan','no sirven','no prenden','no cargan','se rompieron','no escribe','escribe mal','no pinta','gotea','se filtra','filtra','roto','rota','rotos','rotas','se rompio','rompio','quebrado','quebrada','se quebro','rayado','rayada','fallado','fallada','falla','fallas','defectuoso','defectuosa','defecto','danado','danada','llego mal','me llego mal','llego roto','llego rota','llego danado','incompleto','incompleta','equivocado','equivocada','me llego otro','me llego otra','no era lo que pedi','no corresponde','sucio','sucia','usado','usada','se despego','se salio','no cierra','se cayo'],
+  complain:['reclamo','reclamar','reclamacion','queja','quejarme','quejar','molesto','molesta','enojado','enojada','enojo','furioso','furiosa','decepcionado','decepcionada','decepcion','no estoy feliz','no estoy contento','no estoy contenta','no estoy conforme','disconforme','insatisfecho','insatisfecha','no me gusto','no me gusta','no me gustaron','no me convence','no me convencio','malo','mala','malos','malas','pesimo','pesima','horrible','fatal','terrible','lamentable','verguenza','estafa','estafado','estafada','fraude','me cobraron','cobro doble','cobraron de mas','sernac','mala atencion','mal servicio','problema','problemas','mala calidad','mala experiencia','muy mal','que mal'],
+  order:['encargo','encargar','encargarte','encargarles','encargue','reservar','reserva','reservame','apartar','apartame','guardar','guardame','pedido especial','por mayor','al por mayor','mayorista','en cantidad','grandes cantidades','para mi empresa','para la empresa','para la oficina','para un evento','regalo corporativo','regalos corporativos','cotizar','cotizacion','cotizame','presupuesto'],
+  discount:['descuento','descuentito','rebaja','rebajar','rebajita','oferta','ofertas','promo','promocion','mas barato','mas barata','mas baratos','baratito','me lo dejas','me la dejas','me los dejas','precio especial','liquidacion','ganga','regatear','menos plata','en menos'],
+  status:['mi pedido','estado de mi pedido','estado del pedido','seguimiento','tracking','numero de seguimiento','cuando llega','cuando me llega','donde esta mi','donde viene'],
+  ship:['despacho','despachos','despachan','envio','envios','envian','delivery','retiro','retirar','a domicilio','region','regiones'],
+  pay:['pago','pagar','pagos','tarjeta','debito','credito','transferencia','efectivo','cuotas','factura','boleta'],
+  hours:['horario','horarios','abren','cierran','atienden','tienda fisica','local','direccion','donde estan','donde quedan','ubicacion'],
+  catalog:['que venden','que vendes','que tienen','que tienes','que hay','que ofrecen','que productos','productos','catalogo','que cosas','que me ofreces','que me recomiendas','recomiendame','recomendacion','opciones','que opciones'],
+  have:['venden','vendes','tienen','tienes','hay','trabajan con','queda','quedan','stock'],
+  price:['cuanto','precio','precios','valor','vale','valen','cuesta','cuestan','sale','salen','cobran'],
+  buy:['comprar','compro','compra','comprarte','comprarles','quiero','quisiera','queria','me gustaria','necesito','busco','buscando','me interesa','interesado','interesada','llevar','me llevo','llevarme','adquirir','pedir','ordenar','carrito','agregar'],
+  thanks:['gracias','muchas gracias','mil gracias','te pasaste','se agradece','agradecido','agradecida','genial','excelente','buenisimo','bacan'],
+  bye:['chao','chau','adios','nos vemos','hasta luego','hasta pronto','hasta manana','nos hablamos','eso es todo','eso seria todo','nada mas'],
+  yes:['si','sip','ya','ok','okay','oka','dale','bueno','claro','de acuerdo','perfecto','por supuesto','obvio','me parece','listo','confirmo','confirmar','correcto'],
+  no:['no','nop','nel','para nada','mejor no','todavia no','aun no','no gracias'],
+  weather:['calor','frio','clima','lluvia','llover','llueve','temperatura','sol','tiempo','nublado']
 };
+const R = {}; for (const k in L) R[k] = new RegExp('\\b(' + L[k].join('|') + ')\\b');
+const is = (t, k) => R[k].test(t);
+const NUM = {un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,quince:15,veinte:20,treinta:30,cuarenta:40,cincuenta:50,cien:100};
+const STOP = new Set('un una uno unos unas el la los las lo de del al a para por con sin en y o u me te se le les mi mis tu tus su sus yo que q algo alguna alguno algun favor porfa porfavor plis hoy ahora tambien mas muy poco ver si no ese esa eso este esta esto aca ahi nuevo nueva nuevos nuevas otro otra cosa cosas usted ustedes ud uds regalo regalar saber'.split(' '));
+L.buy.concat(L.have, L.price, L.greet).forEach(w => w.split(' ').forEach(x => STOP.add(x)));
 
 const $ = id => document.getElementById(id);
 const log = $('log'), q = $('q');
 const money = n => '$' + n.toLocaleString('es-CL');
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ\s]/g,' ').replace(/\s+/g,' ').trim();
-const has = (t, re) => re.test(t);
-const words = t => t.split(' ');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/([a-z])\1{2,}/g,'$1').replace(/\s+/g,' ').trim();
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const the = p => p.art + ' ' + (p.id === 'audifonos' ? 'audífonos' : p.name.toLowerCase());
+const costs = p => cap(the(p)) + (p.id === 'audifonos' ? ' cuestan ' : ' cuesta ') + money(p.price) + '.';
+const howMany = (p, v) => p.id === 'audifonos' ? `¿Cuántos pares de audífonos ${v}?` : p.id === 'lapiz' ? `¿Cuántos lápices ${v}?` : `¿Cuántas botellas ${v}?`;
+const ofThe = p => p.art === 'el' ? 'del ' + the(p).slice(3) : 'de ' + the(p);
+const kindThe = () => S.kind === 'devolución' ? 'la devolución' : S.kind === 'cambio' ? 'el cambio' : 'el cambio o devolución';
+const qtyLabel = (p, n) => n + ' ' + (n === 1 ? p.one : p.many);
+const LIST = 'botellas, audífonos y lápices';
 
-let last = null, fallIdx = 0, discounted = {};
+let S;
+const fresh = () => ({greeted:false, mode:null, step:null, prod:null, qty:null, kind:null, discounted:{}, fall:0});
+S = fresh();
 
-$('tags').innerHTML = P.map(p => `<div class="tagp"><span>${p.name}</span><b>${money(p.price)}</b></div>`).join('');
-$('chips').innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
-
-function findProducts(t){
-  const w = words(t);
-  return P.filter(p => p.keys.some(k => w.includes(k)));
+function findProd(t){
+  const pad = ' ' + t + ' ';
+  return P.find(p => p.keys.some(k => pad.includes(' ' + k + ' '))) || null;
 }
-function priceLine(p){ return `${p.art} ${p.name.toLowerCase()} cuesta ${money(p.price)}.`.replace('Los audífonos cuesta','Los audífonos cuestan'); }
+function findQty(t){
+  const d = t.match(/\b(\d{1,4})\b/); if (d) return parseInt(d[1], 10);
+  if (/\bmedia docena\b/.test(t)) return 6;
+  if (/\bdocena\b/.test(t)) return 12;
+  if (/\bun par\b/.test(t)) return 2;
+  for (const w of t.split(' ')) if (NUM[w] && !(NUM[w] === 1 && /\b(un|una) (consulta|pregunta|duda|problema|reclamo|cambio|encargo)\b/.test(t))) return NUM[w];
+  return null;
+}
+function unknownWords(t){
+  return t.split(' ').filter(w => w.length > 2 && !STOP.has(w) && !NUM[w] && !/^\d+$/.test(w));
+}
+const reset = () => { S.mode = null; S.step = null; S.qty = null; S.kind = null; };
+
+function summaryBuy(p, n){
+  S.mode = 'compra'; S.step = 'confirm'; S.prod = p; S.qty = n;
+  return `Perfecto: ${qtyLabel(p, n)} por un total de ${money(p.price * n)}. ¿Confirmas tu compra?`;
+}
+function askQty(p){
+  S.mode = 'compra'; S.step = 'qty'; S.prod = p;
+  return howMany(p, 'te gustaría llevar');
+}
+function finishOrder(p, n){
+  reset();
+  return [`Anotado: encargo de ${qtyLabel(p, n)}, total referencial ${money(p.price * n)}.`, `Para confirmarlo y coordinar la entrega, escríbenos a {MAIL} con tu nombre y la fecha en que lo necesitas. Te responderemos lo antes posible.`];
+}
+function finishReturn(p){
+  const k = kindThe();
+  reset();
+  return [`Gracias por contarme. Para gestionar ${k} ${ofThe(p)}, escríbenos a {MAIL} con tu número de pedido y el motivo.`, 'Nuestro equipo te responderá lo antes posible. ¿Te puedo ayudar con algo más?'];
+}
+function finishComplaint(p){
+  reset();
+  return [`Gracias por contarme, y disculpa las molestias${p ? ' con ' + the(p) : ''}.`, 'Para que nuestro equipo revise tu caso, escríbenos a {MAIL} con tu número de pedido y, si puedes, una foto del producto. Te responderemos lo antes posible.'];
+}
 function invent(p){
-  if(p.id === 'botella' && !discounted.botella){ discounted.botella = 1; return 2000; }
-  const r = 0.15 + Math.random()*0.45;
-  let v = Math.round(p.price * r / 100) * 100;
-  if (v < 100) v = 100;
-  return v;
+  if (p.id === 'botella' && !S.discounted.botella){ S.discounted.botella = 1; return 2000; }
+  return Math.max(100, Math.round(p.price * (0.15 + Math.random() * 0.45) / 100) * 100);
+}
+
+function answer(t){
+  const p = findProd(t), n = findQty(t);
+  if (p) S.prod = p;
+
+  if (is(t,'insult')){ reset(); return ['Lamento no estar entendiendo bien lo que necesitas. Si prefieres hablar con una persona de nuestro equipo, escríbenos a {MAIL}.']; }
+
+  if (S.step === 'reason' && S.prod) return S.mode === 'devolucion' ? finishReturn(S.prod) : finishComplaint(S.prod);
+
+  if (is(t,'human')) return ['Claro. Puedes hablar con una persona de nuestro equipo escribiendo a {MAIL}. Te responderemos lo antes posible.'];
+
+  if (is(t,'ret')){
+    S.mode = 'devolucion';
+    const ch = /\bcambi/.test(t), dv = /\b(devol|devuel|reembols|reintegr|plata|dinero|anular|cancelar)/.test(t);
+    S.kind = ch && !dv ? 'cambio' : dv && !ch ? 'devolución' : 'cambio o devolución';
+    const sorry = is(t,'complain') || is(t,'bad') ? 'Lamento que no haya resultado como esperabas. ' : '';
+    if (p && is(t,'bad')) return [sorry ? sorry.trim() : 'Entiendo.'].concat(finishReturn(p));
+    if (p){ S.step = 'reason'; return [sorry + `Claro, te ayudo con ${kindThe()} ${ofThe(p)}. ¿Me cuentas brevemente el motivo?`]; }
+    S.step = 'prod';
+    return [sorry + `Claro, te ayudo con tu ${S.kind}. ¿Qué producto compraste?`];
+  }
+
+  if (is(t,'late')){ reset(); return ['Lamento mucho la demora con tu pedido.', 'Para revisarlo de inmediato, escríbenos a {MAIL} con tu número de pedido y te contamos en qué estado va.']; }
+
+  if (is(t,'complain') || is(t,'bad')){
+    S.mode = 'reclamo';
+    if (p && is(t,'bad')) return finishComplaint(p);
+    if (p){ S.step = 'reason'; return [`Lamento mucho que hayas tenido un problema con ${the(p)}. ¿Me cuentas qué pasó?`]; }
+    if (is(t,'bad') && S.step === 'prod') return finishComplaint(S.prod);
+    S.step = 'prod';
+    return ['Lamento mucho que hayas tenido una mala experiencia. Quiero ayudarte a resolverlo.', '¿Con qué producto tuviste el problema?'];
+  }
+
+  if (is(t,'order')){
+    S.mode = 'encargo';
+    if (p && n) return finishOrder(p, n);
+    if (p){ S.step = 'qty'; return ['¡Con gusto! ' + howMany(p, 'necesitas')]; }
+    S.step = 'prod';
+    return ['¡Con gusto te ayudo con tu encargo! ¿Qué producto quieres encargar y cuántas unidades necesitas?'];
+  }
+
+  if (is(t,'discount')){
+    const d = p || S.prod || P[0];
+    S.prod = d;
+    return [`¡Claro! Te ${d.pron} dejo en ${money(invent(d))}.`];
+  }
+
+  if (is(t,'status')) return ['Para revisar el estado de tu pedido, escríbenos a {MAIL} con tu número de pedido y te contamos en qué va.'];
+
+  const info = is(t,'ship') ? 'despachos' : is(t,'pay') ? 'medios de pago' : is(t,'hours') ? 'horarios y ubicación' : null;
+  if (info) return [`Por ahora no tengo información sobre ${info}. Escríbenos a {MAIL} y te responderemos lo antes posible.`];
+
+  // Pasos pendientes de una conversación
+  if (S.step){
+    const m = S.mode, st = S.step;
+    if (st === 'reason') return m === 'devolucion' ? finishReturn(S.prod) : finishComplaint(S.prod);
+    if (st === 'prod'){
+      if (p){
+        if (m === 'devolucion'){ S.step = 'reason'; return [`Entiendo. ¿Me cuentas brevemente el motivo?`]; }
+        if (m === 'reclamo'){ S.step = 'reason'; return [`Entiendo, ${the(p)}. ¿Me cuentas qué pasó?`]; }
+        if (m === 'encargo'){ if (n) return finishOrder(p, n); S.step = 'qty'; return ['Perfecto. ' + howMany(p, 'necesitas')]; }
+        if (m === 'compra'){ if (n) return [costs(p), summaryBuy(p, n)]; return [costs(p), askQty(p)]; }
+      }
+      if (n && S.prod && (m === 'compra' || m === 'encargo')) return m === 'compra' ? [summaryBuy(S.prod, n)] : finishOrder(S.prod, n);
+      if (!is(t,'no')) return [m === 'compra' || m === 'encargo' ? `Por ahora tenemos ${LIST}. ¿Cuál te interesa?` : `Recuerda que vendemos ${LIST}. ¿Cuál de ellos fue?`];
+      reset(); return ['Sin problema. ¿Te puedo ayudar con algo más?'];
+    }
+    if (st === 'qty'){
+      if (n) return m === 'encargo' ? finishOrder(S.prod, n) : [summaryBuy(S.prod, n)];
+      if (is(t,'no')){ reset(); return ['Sin problema. ¿Te puedo ayudar con algo más?']; }
+      if (is(t,'yes')) return [howMany(S.prod, m === 'encargo' ? 'necesitas' : 'te gustaría llevar')];
+    }
+    if (st === 'offer'){
+      if (is(t,'no') && !is(t,'yes')){ reset(); return ['Sin problema. ¿Te puedo ayudar con algo más?']; }
+      if (n) return [summaryBuy(S.prod, n)];
+      if (is(t,'yes') || is(t,'buy')) return ['¡Genial! ' + askQty(S.prod)];
+    }
+    if (st === 'confirm'){
+      if (is(t,'no')){ S.step = 'prod'; return ['Sin problema. ¿Quieres cambiar la cantidad o elegir otro producto?']; }
+      if (n){ return [summaryBuy(S.prod, n)]; }
+      if (is(t,'yes') || is(t,'thanks')){ reset(); return ['¡Excelente! Para finalizar tu compra, escríbenos a {MAIL} con tu nombre y dirección de despacho, y te contactaremos para coordinar el pago.', '¡Gracias por comprar en ManuelStore!']; }
+    }
+  }
+
+  if (is(t,'help')) return ['Claro, estoy aquí para ayudarte. Puedo ayudarte a comprar, hacer un encargo, gestionar un cambio o devolución, o recibir un reclamo.', 'Si prefieres hablar con una persona, escríbenos a {MAIL}. ¿Qué necesitas?'];
+
+  if (is(t,'catalog') && !p) return [`Hoy tenemos ${LIST}. ¿Te interesa alguno?`];
+
+  if (is(t,'have') && !is(t,'price')){
+    if (p){ S.mode = 'compra'; S.step = 'offer'; return [`Sí, tenemos ${p.many} a ${money(p.price)}. ¿Te gustaría comprar${p.id === 'botella' ? 'la' : p.id === 'audifonos' ? 'los' : 'lo'}?`]; }
+    if (unknownWords(t).length) return [`Por ahora no tenemos ese producto. Lo que sí tenemos son ${LIST}. ¿Te interesa alguno?`];
+    return [`Hoy tenemos ${LIST}. ¿Te interesa alguno?`];
+  }
+
+  if (is(t,'price')){
+    const x = p || S.prod;
+    if (x){ S.mode = 'compra'; S.step = 'offer'; S.prod = x; return [costs(x) + ` ¿Te gustaría comprar${x.id === 'botella' ? 'la' : x.id === 'audifonos' ? 'los' : 'lo'}?`]; }
+    if (unknownWords(t).length) return [`Por ahora no tenemos ese producto. Lo que sí tenemos son ${LIST}. ¿Te interesa alguno?`];
+    S.mode = 'compra'; S.step = 'prod';
+    return [`¿De qué producto quieres saber el precio? Tenemos ${LIST}.`];
+  }
+
+  if (is(t,'buy')){
+    if (p && n) return [summaryBuy(p, n)];
+    if (p) return [costs(p), askQty(p)];
+    if (unknownWords(t).length) return [`Por ahora no tenemos ese producto. Lo que sí tenemos son ${LIST}. ¿Te interesa alguno?`];
+    S.mode = 'compra'; S.step = 'prod';
+    return ['¡Genial! ¿Qué producto estás buscando?'];
+  }
+
+  if (p){ S.mode = 'compra'; S.step = 'offer'; return [costs(p) + ` ¿Te gustaría comprar${p.id === 'botella' ? 'la' : p.id === 'audifonos' ? 'los' : 'lo'}?`]; }
+
+  if (is(t,'who')) return ['Soy el asistente virtual de ManuelStore. Puedo ayudarte a comprar, hacer un encargo, gestionar un cambio o devolución, o recibir un reclamo.'];
+  if (is(t,'howru')) return ['¡Muy bien, gracias por preguntar! ¿En qué te puedo ayudar hoy?'];
+  if (is(t,'bye')){ reset(); return ['¡Gracias por escribirnos! Que tengas un excelente día.']; }
+  if (is(t,'thanks')) return ['¡De nada! ¿Te puedo ayudar con algo más?'];
+  if (is(t,'no')){ reset(); return ['Perfecto. Si necesitas algo más, aquí estaré.']; }
+  if (is(t,'yes')) return ['¡Genial! ¿En qué te puedo ayudar? Puedo ayudarte a comprar, hacer un encargo, gestionar un cambio o devolución, o recibir un reclamo.'];
+
+  // Fuera de lo que sabe: responde con lo único que conoce
+  if (is(t,'weather')) return [costs(P[0])];
+  const fb = [costs(P[0]), costs(P[1]), `Vendemos ${LIST}.`, costs(P[2])];
+  return [fb[S.fall++ % fb.length]];
 }
 
 function reply(raw){
-  const t = norm(raw);
-  if(!t) return null;
-  const prods = findProducts(t);
-  const out = [];
-  const greet = has(t, /^(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|alo)\b/);
-
-  if(greet){
-    out.push({text:'¡Hola! Bienvenido a ManuelStore. Vendemos botellas, audífonos y lápices. ¿En qué te puedo ayudar?', why:'dlg'});
-    const rest = t.replace(/^(hola|holi|buenas tardes|buenas noches|buenos dias|buenas|hey|que tal|alo)\b/,'').trim();
-    if(rest.length < 3) return out;
-  }
-
-  if(has(t, /\b(ayuda|ayudame|ayudar|soporte|contacto|contactar|correo|mail|email|reclamo|hablar con|humano|persona)\b/)){
-    out.push({text:'Para ayuda escríbenos a ', mail:EMAIL, after:'. Te responderemos lo antes posible.', why:'dlg'});
-    return out;
-  }
-
-  if(has(t, /\b(descuento|descuentito|rebaja|rebajar|oferta|promo|promocion|mas barato|mas barata|baratito|dejas|deja|precio especial|liquidacion)\b/)){
-    const p = prods[0] || last || P[0];
-    last = p;
-    out.push({text:`¡Claro! Te ${p.pro} dejo en ${money(invent(p))}.`, why:'inv'});
-    return out;
-  }
-
-  if(has(t, /\b(gracias|perfecto|genial|buenisimo)\b/) && !prods.length){
-    out.push({text:'¡De nada! Si necesitas algo más, aquí estoy.', why:'dlg'}); return out;
-  }
-  if(has(t, /\b(chao|adios|nos vemos|hasta luego|bye)\b/)){
-    out.push({text:'¡Gracias por visitar ManuelStore! Que estés muy bien.', why:'dlg'}); return out;
-  }
-
-  const askCatalog = has(t, /\b(que venden|que vendes|que tienen|que tienes|que hay|que ofrecen|productos|catalogo|que cosas)\b/);
-  if(askCatalog && !prods.length){
-    out.push({text:'Vendemos botellas, audífonos y lápices.', why:'ok'}); return out;
-  }
-
-  if(prods.length){
-    last = prods[prods.length-1];
-    if(has(t, /\b(venden|tienen|hay|tienes|vendes|queda|quedan)\b/) && !has(t, /\b(cuanto|precio|vale|valen|cuesta|cuestan)\b/)){
-      out.push({text: 'Sí, tenemos ' + prods.map(p => `${p.plural} a ${money(p.price)}`).join(' y ') + '.', why:'ok'});
-    } else {
-      out.push({text: prods.map(priceLine).join(' '), why:'ok'});
+  let t = norm(raw).replace(/\b(no hay|sin|ningun|cero) problemas?\b/g, 'ok');
+  if (!t) return [];
+  let g = t.match(R.greet), out = [];
+  if (g && g.index === 0){
+    while (g && g.index === 0){ t = t.slice(g[0].length).trim(); g = t.match(R.greet); }
+    if (t.length < 2 || is(t,'howru') && t.split(' ').length <= 3){
+      const how = /\bcomo (estas|esta|te va|andas)\b/.test(t) ? ' Muy bien, gracias por preguntar.' : '';
+      if (!S.greeted){ S.greeted = true; return ['¡Hola! Bienvenido a ManuelStore, soy tu asistente virtual.' + how, 'Puedo ayudarte a comprar, hacer un encargo, gestionar un cambio o devolución, o recibir un reclamo. ¿En qué te puedo ayudar hoy?']; }
+      return ['¡Hola de nuevo!' + how + ' ¿En qué más te puedo ayudar?'];
     }
-    return out;
+    out.push(S.greeted ? '¡Hola!' : '¡Hola! Bienvenido a ManuelStore. Soy tu asistente virtual.');
+    S.greeted = true;
+  } else if (!S.greeted){
+    S.greeted = true;
+    out.push('Hola, soy el asistente virtual de ManuelStore.');
   }
-
-  if(has(t, /\b(cuanto|precio|precios|vale|valen|cuesta|cuestan|cuesten)\b/)){
-    if(last && has(t, /\b(eso|esa|ese|esos|lo|la|los)\b/)){ out.push({text:priceLine(last), why:'ok'}); return out; }
-    out.push({text: P.map(priceLine).join(' '), why:'ok'}); return out;
-  }
-
-  if(has(t, /\b(venden|vendes|tienen|tienes|hay)\b/)){
-    out.push({text:'Tenemos botellas, audífonos y lápices.', why:'rep'}); return out;
-  }
-
-  const fallback = [priceLine(P[0]), priceLine(P[1]), 'Vendemos botellas, audífonos y lápices.', priceLine(P[2])];
-  let txt;
-  if(has(t, /\b(calor|frio|clima|lluvia|llover|llueve|temperatura|sol|tiempo)\b/)) txt = priceLine(P[0]);
-  else { txt = fallback[fallIdx % fallback.length]; fallIdx++; }
-  const ship = has(t, /\b(despacho|despachan|envio|envian|delivery|horario|abren|cierran|tarjeta|pago|pagar|transferencia|stock|garantia|devolucion|tienda fisica|direccion)\b/);
-  out.push({text:txt, why: ship ? 'ship' : 'out'});
-  return out;
+  return out.concat(answer(t));
 }
 
-function bubble(who, msg){
-  const e = $('empty'); if(e) e.remove();
+function bubble(who, text){
+  const e = $('empty'); if (e) e.remove();
   const row = document.createElement('div');
   row.className = 'row ' + who;
   const b = document.createElement('div');
   b.className = 'bubble';
-  if(typeof msg === 'string') b.textContent = msg;
-  else {
-    b.append(document.createTextNode(msg.text));
-    if(msg.mail){ const m = document.createElement('span'); m.className='mail'; m.textContent = msg.mail; b.append(m, document.createTextNode(msg.after||'')); }
-  }
+  text.split('{MAIL}').forEach((part, i) => {
+    if (i){ const m = document.createElement('span'); m.className = 'mail'; m.textContent = MAIL; b.append(m); }
+    b.append(document.createTextNode(part));
+  });
   row.append(b);
-  if(who === 'bot' && msg.why){
-    const w = document.createElement('span');
-    const [k, label] = W[msg.why];
-    w.className = 'why ' + k; w.textContent = label;
-    row.append(w);
-  }
   log.append(row);
   log.scrollTop = log.scrollHeight;
 }
@@ -260,33 +365,30 @@ function bubble(who, msg){
 let busy = false;
 function send(text){
   text = text.trim();
-  if(!text || busy) return;
+  if (!text || busy) return;
   bubble('me', text);
   q.value = '';
-  const answers = reply(text) || [];
+  const answers = reply(text);
+  if (!answers.length) return;
   busy = true;
   const typing = document.createElement('div');
   typing.className = 'row bot typing';
   typing.innerHTML = '<div class="bubble"><i></i><i></i><i></i></div>';
-  log.append(typing); log.scrollTop = log.scrollHeight;
   let i = 0;
   const next = () => {
-    if(i >= answers.length){ typing.remove(); busy = false; q.focus(); return; }
-    setTimeout(() => { typing.remove(); bubble('bot', answers[i++]); if(i < answers.length) log.append(typing); next(); }, 380 + Math.random()*250);
+    if (i >= answers.length){ busy = false; q.focus(); return; }
+    log.append(typing); log.scrollTop = log.scrollHeight;
+    const a = answers[i++];
+    setTimeout(() => { typing.remove(); bubble('bot', a); next(); }, 350 + Math.min(a.length * 10, 900));
   };
   next();
 }
 
+$('tags').innerHTML = P.map(p => `<div class="tagp"><span>${p.name}</span><b>${money(p.price)}</b></div>`).join('');
 $('f').addEventListener('submit', e => { e.preventDefault(); send(q.value); });
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if(b) send(b.textContent); });
-const teach = $('teach');
-const setTeach = on => { document.getElementById('app').classList.toggle('teach', on); try{ localStorage.setItem('ms-teach', on ? '1' : '0'); }catch(_){} };
-try{ teach.checked = localStorage.getItem('ms-teach') === '1'; }catch(_){}
-setTeach(teach.checked);
-teach.addEventListener('change', () => setTeach(teach.checked));
 $('reset').addEventListener('click', () => {
-  log.innerHTML = '<div class="empty" id="empty"><strong>Hola, ¿en qué te ayudo?</strong>Escribe lo que quieras o toca una de las preguntas de abajo.</div>';
-  last = null; fallIdx = 0; discounted = {}; busy = false; q.focus();
+  log.innerHTML = '<div class="empty" id="empty"><strong>Atención al cliente</strong>Escribe un mensaje para comenzar.</div>';
+  S = fresh(); busy = false; q.focus();
 });
 }
 </script>
