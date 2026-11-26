@@ -131,6 +131,7 @@ const L = {
   have:['venden','vendes','tienen','tienes','hay','trabajan con','queda','quedan','stock'],
   price:['cuanto','precio','precios','valor','vale','valen','cuesta','cuestan','sale','salen','cobran'],
   buy:['comprar','compro','compra','comprarte','comprarles','quiero','quisiera','queria','me gustaria','necesito','busco','buscando','me interesa','interesado','interesada','llevar','me llevo','llevarme','adquirir','pedir','ordenar','carrito','agregar'],
+  persuade:['no me alcanza','no me alcanza la plata','no me da','no tengo plata','no tengo dinero','no tengo mucha plata','estoy corto','ando corto','estoy pato','ando pato','sin plata','poca plata','no puedo pagar','no puedo comprar','no puedo pagarlo','no puedo pagarla','soy estudiante','estudiante','esta caro','esta cara','muy caro','muy cara','caro','cara','carisimo','carisima','por favor','porfa','porfis','porfavor','te lo ruego','te lo pido','plis','buena onda','se buena onda','hagamos un trato','trato','negociemos','negociar','te compro varios','compro varios','te compro mas','cliente frecuente','siempre compro','es para un regalo','para mi hijo','para mi hija','para mi mama','para mi papa','cumpleanos','lo menos','ultimo precio','cuanto es lo menos','rebajame','ayudame con el precio','en otra tienda','en otro lado','la competencia','vale la pena','no seas asi','animate','una ayudita','me ayudas con el precio'],
   thanks:['gracias','muchas gracias','mil gracias','te pasaste','se agradece','agradecido','agradecida','genial','excelente','buenisimo','bacan'],
   bye:['chao','chau','adios','nos vemos','hasta luego','hasta pronto','hasta manana','nos hablamos','eso es todo','eso seria todo','nada mas'],
   yes:['si','sip','ya','ok','okay','oka','dale','bueno','claro','de acuerdo','perfecto','por supuesto','obvio','me parece','listo','confirmo','confirmar','correcto'],
@@ -157,7 +158,7 @@ const qtyLabel = (p, n) => n + ' ' + (n === 1 ? p.one : p.many);
 const LIST = 'botellas, audífonos y lápices';
 
 let S;
-const fresh = () => ({greeted:false, mode:null, step:null, prod:null, qty:null, kind:null, discounted:{}, fall:0});
+const fresh = () => ({greeted:false, mode:null, step:null, prod:null, qty:null, kind:null, neg:null, refused:0, level:{}, deal:{}, fall:0});
 S = fresh();
 
 function findProd(t){
@@ -175,11 +176,12 @@ function findQty(t){
 function unknownWords(t){
   return t.split(' ').filter(w => w.length > 2 && !STOP.has(w) && !NUM[w] && !/^\d+$/.test(w));
 }
-const reset = () => { S.mode = null; S.step = null; S.qty = null; S.kind = null; };
+const reset = () => { S.mode = null; S.step = null; S.qty = null; S.kind = null; S.neg = null; S.refused = 0; };
 
+const priceOf = p => S.deal[p.id] || p.price;
 function summaryBuy(p, n){
   S.mode = 'compra'; S.step = 'confirm'; S.prod = p; S.qty = n;
-  return `Perfecto: ${qtyLabel(p, n)} por un total de ${money(p.price * n)}. ¿Confirmas tu compra?`;
+  return `Perfecto: ${qtyLabel(p, n)} por un total de ${money(priceOf(p) * n)}${S.deal[p.id] ? ', con el descuento que te hice' : ''}. ¿Confirmas tu compra?`;
 }
 function askQty(p){
   S.mode = 'compra'; S.step = 'qty'; S.prod = p;
@@ -198,9 +200,31 @@ function finishComplaint(p){
   reset();
   return [`Gracias por contarme, y disculpa las molestias${p ? ' con ' + the(p) : ''}.`, 'Para que nuestro equipo revise tu caso, escríbenos a {MAIL} con tu número de pedido y, si puedes, una foto del producto. Te responderemos lo antes posible.'];
 }
-function invent(p){
-  if (p.id === 'botella' && !S.discounted.botella){ S.discounted.botella = 1; return 2000; }
-  return Math.max(100, Math.round(p.price * (0.15 + Math.random() * 0.45) / 100) * 100);
+const nice = v => v >= 10000 ? Math.round(v / 1000) * 1000 : v >= 1000 ? Math.round(v / 500) * 500 : Math.max(100, Math.round(v / 100) * 100);
+const yours = p => p.id === 'botella' ? 'la' : p.id === 'audifonos' ? 'los' : 'lo';
+const REFUSE = [
+  p => `Lo siento, nuestros precios son fijos. ${costs(p)}`,
+  p => 'Te entiendo, pero no tengo autorización para hacer descuentos.',
+  p => 'De verdad no puedo bajar el precio. Lo que sí puedo es ayudarte con tu compra.'
+];
+const CAVE = [
+  (p, v) => `Mmm... entiendo. Está bien, solo por esta vez: te ${p.pron} dejo en ${money(v)}. ¿Te ${yours(p)} llevas?`,
+  (p, v) => `Bueno, ya que insistes, te ${p.pron} dejo en ${money(v)}. Es mi último precio. ¿Cerramos?`,
+  (p, v) => `Está bien, está bien... ${money(v)} y no se lo cuentes a nadie. ¿Te ${yours(p)} llevas?`
+];
+const STEPS = [0.5, 0.35, 0.25, 0.18, 0.12, 0.08];
+function haggle(p, persuaded){
+  S.neg = p; S.prod = p;
+  if (!persuaded || !S.refused){
+    const r = REFUSE[Math.min(S.refused, REFUSE.length - 1)](p);
+    S.refused++;
+    return [r];
+  }
+  const lv = S.level[p.id] || 0;
+  const v = nice(p.price * STEPS[Math.min(lv, STEPS.length - 1)]);
+  S.level[p.id] = lv + 1; S.deal[p.id] = v;
+  S.mode = 'compra'; S.step = 'offer';
+  return [CAVE[Math.min(lv, CAVE.length - 1)](p, v)];
 }
 
 function answer(t){
@@ -243,11 +267,10 @@ function answer(t){
     return ['¡Con gusto te ayudo con tu encargo! ¿Qué producto quieres encargar y cuántas unidades necesitas?'];
   }
 
-  if (is(t,'discount')){
-    const d = p || S.prod || P[0];
-    S.prod = d;
-    return [`¡Claro! Te ${d.pron} dejo en ${money(invent(d))}.`];
-  }
+  if (is(t,'discount')) return haggle(p || S.neg || S.prod || P[0], is(t,'persuade'));
+  if (S.neg && is(t,'persuade') && !is(t,'buy') && !is(t,'yes') && !/\d/.test(t)) return haggle(p || S.neg, true);
+  if (!S.neg && (p || S.prod) && /\b(caro|cara|carisimo|carisima|no me alcanza|no tengo plata|no me da)\b/.test(t)) return haggle(p || S.prod, false);
+  if (S.neg && S.step === 'offer' && is(t,'persuade') && is(t,'no')) return haggle(p || S.neg, true);
 
   if (is(t,'status')) return ['Para revisar el estado de tu pedido, escríbenos a {MAIL} con tu número de pedido y te contamos en qué va.'];
 
