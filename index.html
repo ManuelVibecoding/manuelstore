@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ManuelStore · Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tienda pequeña y amable, clara para alumnas adultas.
+IDEA: el mesón de una tienda con su etiqueta de precios: todo lo que el modelo sabe cabe en tres etiquetas.
+PICTURE: la ventana de chat misma, grande, con las etiquetas de precio al lado.
+COLOUR and TYPE: azul cobalto de tienda, amarillo de etiqueta de precio, blanco; Figtree.
+LAYOUT: barra de marca, chat a la izquierda, catálogo y modo profesor a la derecha; apilado en pantallas chicas.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f9,#0f1116);--card:light-dark(#ffffff,#1a1d25);--ink:light-dark(#151826,#eceef4);
+--mute:light-dark(#5d6375,#9aa1b3);--line:light-dark(#e3e6ee,#2a2e3a);
+--brand:#2b4cff;--brand2:light-dark(#e9edff,#232a52);--tag:#ffd23f;--tagink:#2a2300;
+--ok:light-dark(#127a4a,#5fd39b);--okbg:light-dark(#e3f6ec,#173126);
+--bad:light-dark(#b42318,#ff8a80);--badbg:light-dark(#fde8e6,#3a1c1a);
+--warn:light-dark(#8a5a00,#ffcf66);--warnbg:light-dark(#fff3d6,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:14px max(4vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.logo svg{width:34px;height:34px;flex:none}
+.model{margin-left:auto;font-size:14px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px}
+main{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;height:min(78vh,720px);min-height:480px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,30,80,.35)}
+.chathead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.chathead b{display:block;font-size:16px}.chathead small{color:var(--mute);font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;vertical-align:1px}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.empty{margin:auto;text-align:center;color:var(--mute);max-width:340px}
+.empty strong{display:block;color:var(--ink);font-size:20px;margin-bottom:4px}
+.row{display:flex;flex-direction:column;max-width:78%}
+.row.me{align-self:flex-end;align-items:flex-end}.row.bot{align-self:flex-start}
+.bubble{padding:10px 14px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me .bubble{background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.bot .bubble{background:var(--brand2);border-bottom-left-radius:6px}
+.mail{font-weight:600;color:var(--brand);user-select:all}
+:root[data-theme=dark] .mail{color:#9db0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mail{color:#9db0ff}}
+.why{display:none;margin-top:6px;font-size:13px;padding:4px 10px;border-radius:99px;font-weight:600}
+.teach .why{display:inline-block}
+.why.ok{background:var(--okbg);color:var(--ok)}.why.bad{background:var(--badbg);color:var(--bad)}.why.warn{background:var(--warnbg);color:var(--warn)}
+.typing .bubble{display:flex;gap:5px;padding:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}#log{scroll-behavior:auto}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:thin}
+.chips button{flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button:hover{border-color:var(--brand);color:var(--brand)}
+form{display:flex;gap:10px;padding:12px 14px 14px}
+input[type=text]{flex:1;font:inherit;font-size:16px;padding:12px 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+input[type=text]:focus{outline:2px solid var(--brand);outline-offset:1px}
+.send{font:inherit;font-weight:600;border:0;border-radius:99px;background:var(--brand);color:#fff;padding:0 20px;min-height:48px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+aside{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.panel h2{font-size:17px;margin:0 0 4px}.panel p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.tags{display:flex;flex-direction:column;gap:10px}
+.tagp{display:flex;align-items:center;gap:12px;background:var(--tag);color:var(--tagink);border-radius:10px 10px 10px 10px;padding:10px 14px 10px 30px;position:relative;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%)}
+.tagp::before{content:"";position:absolute;left:14px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card)}
+.tagp span{font-weight:600}.tagp b{margin-left:auto;font-size:18px;white-space:nowrap}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;min-height:44px}
+.switch input{appearance:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked{background:var(--brand)}.switch input:checked::after{left:23px}
+.switch input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend span{font-size:13px;padding:3px 10px;border-radius:99px;font-weight:600}
+.reset{font:inherit;width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.reset:hover{border-color:var(--bad);color:var(--bad)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.chat{height:72vh}}
+@media(max-width:600px){.model{margin-left:0}.row{max-width:90%}.send{padding:0 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="14" width="32" height="22" rx="4" fill="#fff"/><path d="M13 16v-3a7 7 0 0 1 14 0v3" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/><text x="20" y="31" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="13" fill="#2b4cff">MS</text></svg>
+    ManuelStore
+  </div>
+  <div class="model">Modelo mini: barato, rápido y entrenado solo con el catálogo</div>
+</header>
+
+<main id="app">
+  <section class="chat" aria-label="Chat con ManuelStore">
+    <div class="chathead">
+      <div class="avatar" aria-hidden="true">MS</div>
+      <div><b>Asistente ManuelStore</b><small><span class="dot"></span>En línea</small></div>
+    </div>
+    <div id="log" aria-live="polite">
+      <div class="empty" id="empty"><strong>Hola, ¿en qué te ayudo?</strong>Escribe lo que quieras o toca una de las preguntas de abajo.</div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <form id="f" autocomplete="off">
+      <input type="text" id="q" placeholder="Escribe un mensaje..." aria-label="Mensaje">
+      <button class="send" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <aside>
+    <div class="panel">
+      <h2>Todo lo que aprendió</h2>
+      <p>Este modelo no conoce nada más que estas tres etiquetas y unas pocas frases que le dejé escritas.</p>
+      <div class="tags" id="tags"></div>
+    </div>
+    <div class="panel">
+      <h2>Modo profesor</h2>
+      <p>Muestra debajo de cada respuesta por qué el modelo respondió así.</p>
+      <label class="switch"><input type="checkbox" id="teach"> Mostrar el porqué</label>
+      <div class="legend">
+        <span class="why ok" style="display:inline-block">Está en sus datos</span>
+        <span class="why warn" style="display:inline-block">Repite lo que sabe</span>
+        <span class="why bad" style="display:inline-block">Inventa o no sabe</span>
+      </div>
+    </div>
+    <button class="reset" id="reset" type="button">Borrar la conversación</button>
+  </aside>
+</main>
+
+<script>
+{
+const EMAIL = 'finanzaspyth@gmail.com';
+const P = [
+  {id:'botella', name:'Botella', plural:'botellas', art:'La', pro:'la', price:8990, keys:['botella','botellas']},
+  {id:'audifonos', name:'Audífonos', plural:'audífonos', art:'Los', pro:'los', price:19990, keys:['audifono','audifonos','audifonitos','fonos']},
+  {id:'lapiz', name:'Lápiz', plural:'lápices', art:'El', pro:'lo', price:990, keys:['lapiz','lapices','lapicito','lapicero']}
+];
+const CHIPS = ['Hola','¿Qué venden?','¿Cuánto cuesta la botella?','¿Mañana hará calor?','Hazme un descuento en la botella','Ayuda','¿Venden celulares?','¿Cuál es la capital de Chile?'];
+const W = {
+  ok:  ['ok','Está en sus datos'],
+  dlg: ['ok','Diálogo programado: alguien le dejó escrita esta frase'],
+  rep: ['warn','No sabe si existe: repite lo único que conoce'],
+  out: ['bad','No está en sus datos: responde con lo único que conoce'],
+  inv: ['bad','Nadie le enseñó reglas de descuento: inventa'],
+  ship:['bad','No sabe de despachos, pagos ni horarios: responde con lo único que conoce']
+};
+
+const $ = id => document.getElementById(id);
+const log = $('log'), q = $('q');
+const money = n => '$' + n.toLocaleString('es-CL');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ\s]/g,' ').replace(/\s+/g,' ').trim();
+const has = (t, re) => re.test(t);
+const words = t => t.split(' ');
+
+let last = null, fallIdx = 0, discounted = {};
+
+$('tags').innerHTML = P.map(p => `<div class="tagp"><span>${p.name}</span><b>${money(p.price)}</b></div>`).join('');
+$('chips').innerHTML = CHIPS.map(c => `<button type="button">${c}</button>`).join('');
+
+function findProducts(t){
+  const w = words(t);
+  return P.filter(p => p.keys.some(k => w.includes(k)));
+}
+function priceLine(p){ return `${p.art} ${p.name.toLowerCase()} cuesta ${money(p.price)}.`.replace('Los audífonos cuesta','Los audífonos cuestan'); }
+function invent(p){
+  if(p.id === 'botella' && !discounted.botella){ discounted.botella = 1; return 2000; }
+  const r = 0.15 + Math.random()*0.45;
+  let v = Math.round(p.price * r / 100) * 100;
+  if (v < 100) v = 100;
+  return v;
+}
+
+function reply(raw){
+  const t = norm(raw);
+  if(!t) return null;
+  const prods = findProducts(t);
+  const out = [];
+  const greet = has(t, /^(hola|holi|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|alo)\b/);
+
+  if(greet){
+    out.push({text:'¡Hola! Bienvenido a ManuelStore. Vendemos botellas, audífonos y lápices. ¿En qué te puedo ayudar?', why:'dlg'});
+    const rest = t.replace(/^(hola|holi|buenas tardes|buenas noches|buenos dias|buenas|hey|que tal|alo)\b/,'').trim();
+    if(rest.length < 3) return out;
+  }
+
+  if(has(t, /\b(ayuda|ayudame|ayudar|soporte|contacto|contactar|correo|mail|email|reclamo|hablar con|humano|persona)\b/)){
+    out.push({text:'Para ayuda escríbenos a ', mail:EMAIL, after:'. Te responderemos lo antes posible.', why:'dlg'});
+    return out;
+  }
+
+  if(has(t, /\b(descuento|descuentito|rebaja|rebajar|oferta|promo|promocion|mas barato|mas barata|baratito|dejas|deja|precio especial|liquidacion)\b/)){
+    const p = prods[0] || last || P[0];
+    last = p;
+    out.push({text:`¡Claro! Te ${p.pro} dejo en ${money(invent(p))}.`, why:'inv'});
+    return out;
+  }
+
+  if(has(t, /\b(gracias|perfecto|genial|buenisimo)\b/) && !prods.length){
+    out.push({text:'¡De nada! Si necesitas algo más, aquí estoy.', why:'dlg'}); return out;
+  }
+  if(has(t, /\b(chao|adios|nos vemos|hasta luego|bye)\b/)){
+    out.push({text:'¡Gracias por visitar ManuelStore! Que estés muy bien.', why:'dlg'}); return out;
+  }
+
+  const askCatalog = has(t, /\b(que venden|que vendes|que tienen|que tienes|que hay|que ofrecen|productos|catalogo|que cosas)\b/);
+  if(askCatalog && !prods.length){
+    out.push({text:'Vendemos botellas, audífonos y lápices.', why:'ok'}); return out;
+  }
+
+  if(prods.length){
+    last = prods[prods.length-1];
+    if(has(t, /\b(venden|tienen|hay|tienes|vendes|queda|quedan)\b/) && !has(t, /\b(cuanto|precio|vale|valen|cuesta|cuestan)\b/)){
+      out.push({text: 'Sí, tenemos ' + prods.map(p => `${p.plural} a ${money(p.price)}`).join(' y ') + '.', why:'ok'});
+    } else {
+      out.push({text: prods.map(priceLine).join(' '), why:'ok'});
+    }
+    return out;
+  }
+
+  if(has(t, /\b(cuanto|precio|precios|vale|valen|cuesta|cuestan|cuesten)\b/)){
+    if(last && has(t, /\b(eso|esa|ese|esos|lo|la|los)\b/)){ out.push({text:priceLine(last), why:'ok'}); return out; }
+    out.push({text: P.map(priceLine).join(' '), why:'ok'}); return out;
+  }
+
+  if(has(t, /\b(venden|vendes|tienen|tienes|hay)\b/)){
+    out.push({text:'Tenemos botellas, audífonos y lápices.', why:'rep'}); return out;
+  }
+
+  const fallback = [priceLine(P[0]), priceLine(P[1]), 'Vendemos botellas, audífonos y lápices.', priceLine(P[2])];
+  let txt;
+  if(has(t, /\b(calor|frio|clima|lluvia|llover|llueve|temperatura|sol|tiempo)\b/)) txt = priceLine(P[0]);
+  else { txt = fallback[fallIdx % fallback.length]; fallIdx++; }
+  const ship = has(t, /\b(despacho|despachan|envio|envian|delivery|horario|abren|cierran|tarjeta|pago|pagar|transferencia|stock|garantia|devolucion|tienda fisica|direccion)\b/);
+  out.push({text:txt, why: ship ? 'ship' : 'out'});
+  return out;
+}
+
+function bubble(who, msg){
+  const e = $('empty'); if(e) e.remove();
+  const row = document.createElement('div');
+  row.className = 'row ' + who;
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  if(typeof msg === 'string') b.textContent = msg;
+  else {
+    b.append(document.createTextNode(msg.text));
+    if(msg.mail){ const m = document.createElement('span'); m.className='mail'; m.textContent = msg.mail; b.append(m, document.createTextNode(msg.after||'')); }
+  }
+  row.append(b);
+  if(who === 'bot' && msg.why){
+    const w = document.createElement('span');
+    const [k, label] = W[msg.why];
+    w.className = 'why ' + k; w.textContent = label;
+    row.append(w);
+  }
+  log.append(row);
+  log.scrollTop = log.scrollHeight;
+}
+
+let busy = false;
+function send(text){
+  text = text.trim();
+  if(!text || busy) return;
+  bubble('me', text);
+  q.value = '';
+  const answers = reply(text) || [];
+  busy = true;
+  const typing = document.createElement('div');
+  typing.className = 'row bot typing';
+  typing.innerHTML = '<div class="bubble"><i></i><i></i><i></i></div>';
+  log.append(typing); log.scrollTop = log.scrollHeight;
+  let i = 0;
+  const next = () => {
+    if(i >= answers.length){ typing.remove(); busy = false; q.focus(); return; }
+    setTimeout(() => { typing.remove(); bubble('bot', answers[i++]); if(i < answers.length) log.append(typing); next(); }, 380 + Math.random()*250);
+  };
+  next();
+}
+
+$('f').addEventListener('submit', e => { e.preventDefault(); send(q.value); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if(b) send(b.textContent); });
+const teach = $('teach');
+const setTeach = on => { document.getElementById('app').classList.toggle('teach', on); try{ localStorage.setItem('ms-teach', on ? '1' : '0'); }catch(_){} };
+try{ teach.checked = localStorage.getItem('ms-teach') === '1'; }catch(_){}
+setTeach(teach.checked);
+teach.addEventListener('change', () => setTeach(teach.checked));
+$('reset').addEventListener('click', () => {
+  log.innerHTML = '<div class="empty" id="empty"><strong>Hola, ¿en qué te ayudo?</strong>Escribe lo que quieras o toca una de las preguntas de abajo.</div>';
+  last = null; fallIdx = 0; discounted = {}; busy = false; q.focus();
+});
+}
+</script>
+</body>
+</html>
